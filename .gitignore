@@ -1,0 +1,15 @@
+# Python environments and generated files
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local security telemetry and derived investigation reports
+securitylogs.csv
+SYSTEMLOGS.csv
+*.evtx
+reports_failed_logins.csv
+security_investigation_report.csv
+
+# Local Streamlit configuration and secrets
+.streamlit/secrets.toml
