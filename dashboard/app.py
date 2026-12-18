@@ -351,20 +351,17 @@ def main() -> None:
 
     st.sidebar.title("Dashboard controls")
     st.sidebar.caption("Choose the log source and narrow the analysis.")
-    upload = st.sidebar.file_uploader("Upload a security log CSV", type=["csv"])
-    source_name = upload.name if upload else DEFAULT_LOG_PATH.name
+    source_name = DEFAULT_LOG_PATH.name
 
-    if upload is not None:
-        content = upload.getvalue()
-    elif DEFAULT_LOG_PATH.is_file():
+    if DEFAULT_LOG_PATH.is_file():
         content = DEFAULT_LOG_PATH.read_bytes()
     else:
         content = None
 
     if content is None:
         st.info(
-            "Upload a CSV with **TimeCreated** and **Id** columns to begin. "
-            "On a local checkout, the app also loads `securitylogs.csv` from the project root."
+            "Add `securitylogs.csv` with **TimeCreated** and **Id** columns to the project root "
+            "before deploying the app."
         )
         st.stop()
 
